@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: emp-db-config
+data:
+  db.json: |
+    {"employees": []}

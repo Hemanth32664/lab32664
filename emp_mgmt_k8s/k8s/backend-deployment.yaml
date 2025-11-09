@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: emp-backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: emp-backend
+  template:
+    metadata:
+      labels:
+        app: emp-backend
+    spec:
+      containers:
+        - name: backend
+          image: your-dockerhub-username/emp-backend:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5000
+          volumeMounts:
+            - name: db
+              mountPath: /app/db.json
+              subPath: db.json
+      volumes:
+        - name: db
+          configMap:
+            name: emp-db-config

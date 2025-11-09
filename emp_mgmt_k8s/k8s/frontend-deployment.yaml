@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: emp-frontend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: emp-frontend
+  template:
+    metadata:
+      labels:
+        app: emp-frontend
+    spec:
+      containers:
+        - name: frontend
+          image: your-dockerhub-username/emp-frontend:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 80
+          env:
+            - name: REACT_APP_API_URL
+              value: "http://emp-backend:5000"
